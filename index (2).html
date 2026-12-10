@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Tête Ma Richesse</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#fff;color:#111}
+header{background:#000;color:#fff;text-align:center;padding:25px 15px}
+header h1{color:#00c853;margin:5px 0;font-size:30px;line-height:1.1}
+header h1 span{color:#fff}
+.container{max-width:480px;margin:auto;padding:15px}
+label{font-weight:bold;display:block;margin:15px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size:15px}
+input:focus{border-color:#00c853;outline:none}
+.btn{background:#00c853;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.btn-black{background:#111}
+.section-title{background:#000;color:#fff;padding:12px;border-radius:10px;text-align:center;margin:25px 0 0 0}
+.section-title span{color:#00c853}
+.domaines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dom-card{border:2px solid #eee;border-radius:12px;padding:13px;text-align:center;cursor:pointer;font-size:14px;font-weight:bold}
+.dom-card small{display:block;font-weight:normal;color:#666;font-size:11px;margin-top:3px}
+.dom-card.checked{border-color:#00c853;background:#e8f5e9;color:#00695c}
+.dom-card input{display:none}
+.hidden{display:none}
+
+/* --- PAGE FELICITATIONS PROPRE --- */
+.success{text-align:center;padding:25px 10px}
+.check-circle{width:80px;height:80px;background:#00c853;color:#fff;border-radius:50%;font-size:42px;display:flex;align-items:center;justify-content:center;margin:10px auto;animation:pop 0.6s ease}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success h2{font-size:25px;margin:15px 0 5px}
+.success h2 span{color:#00c853}
+.success p{color:#444;font-size:15px;line-height:1.5}
+.box-fiable{background:#f6f6f6;border-left:4px solid #00c853;border-radius:10px;padding:14px;margin:18px 0;text-align:left;font-size:14px;color:#333}
+
+/* PETITE ANIMATION BOUTON */
+.btn-anim{
+  background:#25D366;
+  animation: pulse 1.8s infinite;
+  position:relative;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,0.45)}
+  70%{box-shadow:0 0 0 12px rgba(37,211,102,0)}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+}
+.fleche{font-size:28px;color:#00c853;margin:8px 0;animation:bounce 1.2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+</style>
+</head>
+<body>
+<header><h1>Ma Tête<br><span>Ma Richesse</span></h1><p>Enregistrement des membres</p></header>
+
+<!-- FORMULAIRE -->
+<div class="container" id="pageForm">
+<label>Nom complet *</label><input id="nom" placeholder="Ex: KALpro Kalala">
+<label>WhatsApp *</label><input id="wa" placeholder="+243...">
+<label>Ville</label><input id="ville" value="Beni">
+<label>Votre domaine actuel *</label>
+<select id="domaine"><option value="">-- Choisissez --</option><option>Étudiant</option><option>Entrepreneur</option><option>Commerçant</option><option>Fonctionnaire</option><option>Artiste</option><option>Autre</option></select>
+
+<div class="section-title">Que veux-tu <span>APPRENDRE ?</span></div>
+<div class="domaines">
+<label class="dom-card"><input type="checkbox" value="Design">Design<small>Logo, Affiche</small></label>
+<label class="dom-card"><input type="checkbox" value="Création contenus">Création contenus<small>TikTok, Reels</small></label>
+<label class="dom-card"><input type="checkbox" value="Marketing Digital">Marketing Digital<small>Vente en ligne</small></label>
+<label class="dom-card"><input type="checkbox" value="Développement Web">Développement Web<small>Site, Boutique</small></label>
+<label class="dom-card"><input type="checkbox" value="Média Télé Visuel">Média Télé Visuel<small>Montage</small></label>
+<label class="dom-card"><input type="checkbox" value="Achat en ligne">Achat en ligne<small>Alibaba</small></label>
+<label class="dom-card"><input type="checkbox" value="Bureautique">Bureautique<small>Word, Excel</small></label>
+<label class="dom-card"><input type="checkbox" value="Entrepreneuriat">Entrepreneuriat<small>Business</small></label>
+</div>
+<label>Objectif</label><textarea id="objectif" rows="3" placeholder="Ton objectif..."></textarea>
+<button class="btn" onclick="save()">S'inscrire</button>
+</div>
+
+<!-- PAGE FELICITATIONS SIMPLE -->
+<div class="container hidden" id="pageSuccess">
+<div class="success">
+<div class="check-circle">✓</div>
+<h2>Félicitations <span id="nomSuccess">Boss</span></h2>
+<p><b>Vous venez de vous inscrire dans Ma Tête Ma Richesse.</b></p>
+
+<div class="box-fiable">
+Vous êtes sur une page fiable.<br>
+Votre inscription est bien enregistrée.<br>
+L'admin va vous contacter sur WhatsApp.
+</div>
+
+<p>Dernière étape, rejoignez le groupe officiel :</p>
+<div class="fleche">↓</div>
+
+<!-- METS TON LIEN DE GROUPE ICI -->
+<a class="btn btn-anim" href="COLLE_TON_LIEN_GROUPE_WHATSAPP_ICI" target="_blank">Clique ici pour rejoindre le groupe</a>
+<a class="btn btn-black" href="https://wa.me/243753813699" target="_blank">Contacter Kal - 0753813699</a>
+
+<button class="btn" style="background:#f1f1f1;color:#111" onclick="retour()">Retour</button>
+<p style="color:#999;font-size:12px;margin-top:15px">Ma Tête Ma Richesse • Kal Pro Service • Beni - RDC</p>
+</div>
+</div>
+
+<script>
+const SHEET_URL = "COLLE_TON_LIEN_EXEC_ICI";
+document.querySelectorAll('.dom-card input').forEach(c=>c.addEventListener('change',()=>c.parentElement.classList.toggle('checked',c.checked)));
+function save(){
+  let nom=document.getElementById('nom').value.trim();
+  let wa=document.getElementById('wa').value.trim();
+  let ville=document.getElementById('ville').value.trim();
+  let domaine=document.getElementById('domaine').value;
+  let choix=[...document.querySelectorAll('.dom-card input:checked')].map(x=>x.value);
+  let obj=document.getElementById('objectif').value.trim();
+  if(!nom||!wa||!domaine){alert('Remplis Nom, WhatsApp et Domaine');return}
+  if(!choix.length){alert('Coche au moins 1 domaine');return}
+  let m={nom,wa,ville,domaine,choix,obj};
+  let local=JSON.parse(localStorage.getItem('mtmr')||'[]'); local.unshift(m); localStorage.setItem('mtmr',JSON.stringify(local));
+  if(SHEET_URL.startsWith('http')){ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(m)}); }
+  document.getElementById('nomSuccess').textContent=nom;
+  document.getElementById('pageForm').classList.add('hidden');
+  document.getElementById('pageSuccess').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function retour(){
+  document.getElementById('pageSuccess').classList.add('hidden');
+  document.getElementById('pageForm').classList.remove('hidden');
+  document.getElementById('nom').value='';document.getElementById('wa').value='';document.getElementById('objectif').value='';
+  document.querySelectorAll('.dom-card input:checked').forEach(c=>{c.checked=false;c.parentElement.classList.remove('checked')});
+}
+</script>
+</body>
+</html>

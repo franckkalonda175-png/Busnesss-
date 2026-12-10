@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin - Ma Tête Ma Richesse</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f5f5}
+header{background:#000;color:#fff;text-align:center;padding:20px}
+header h1{color:#00c853;margin:0} header h1 span{color:#fff}
+.container{max-width:600px;margin:auto;padding:15px}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px}
+.btn{background:#00c853;color:#fff;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:12px;cursor:pointer}
+.btn-black{background:#111}.btn-red{background:#c62828}
+.hidden{display:none}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
+.stat div{background:#000;color:#fff;padding:15px;border-radius:12px;text-align:center}
+.stat div b{font-size:22px;color:#00c853;display:block}
+.stat div:nth-child(2){background:#00c853}.stat div:nth-child(2) b{color:#fff}
+.card{background:#fff;border-radius:12px;padding:13px;margin-bottom:10px}
+.tag{background:#e8f5e9;color:#00695c;padding:3px 8px;border-radius:20px;font-size:11px;display:inline-block;margin:2px}
+</style>
+</head>
+<body>
+<header><h1>PANEL <span>ADMIN</span></h1><p>Ma Tête Ma Richesse - Kal Pro Service - 0853813699</p></header>
+<div class="container">
+<div id="loginBox">
+<label>Mot de passe Admin</label><input id="pass" type="password" placeholder="Mot de passe">
+<button class="btn btn-black" onclick="login()">Entrer</button>
+<p style="font-size:12px;color:#888">Mot de passe : <b>kal123</b></p>
+</div>
+<div id="panelBox" class="hidden">
+<div class="stat"><div><b id="totalM">0</b>Membres</div><div><b id="totalV">0</b>Villes</div><div><b id="totalD">0</b>Domaines</div></div>
+<input id="search" placeholder="Rechercher nom, ville..." oninput="render()" style="margin-bottom:10px">
+<button class="btn btn-black" onclick="exportCSV()">Télécharger Excel</button>
+<button class="btn" onclick="loadMembres()">Actualiser</button>
+<div id="liste" style="margin-top:15px"></div>
+<button class="btn btn-red" onclick="logout()">Déconnexion</button>
+</div>
+</div>
+<script>
+const SHEET_URL = "COLLE_TON_LIEN_EXEC_ICI";
+let membres = JSON.parse(localStorage.getItem('mtmr')||'[]');
+function login(){ if(document.getElementById('pass').value==='kal123'){document.getElementById('loginBox').classList.add('hidden');document.getElementById('panelBox').classList.remove('hidden');loadMembres();} else alert('Mot de passe faux'); }
+function logout(){document.getElementById('panelBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
+async function loadMembres(){
+  if(SHEET_URL.startsWith('http')){ try{let r=await fetch(SHEET_URL);let d=await r.json(); membres=d.map(row=>({nom:row[0],wa:row[1],ville:row[2],domaine:row[3],choix:[row[4]],obj:row[5]}));}catch(e){} }
+  render();
+}
+function render(){
+  let q=(document.getElementById('search').value||'').toLowerCase();
+  let f=membres.filter(m=>(m.nom+' '+m.ville+' '+m.domaine).toLowerCase().includes(q));
+  document.getElementById('totalM').textContent=membres.length;
+  document.getElementById('totalV').textContent=new Set(membres.map(m=>m.ville)).size;
+  document.getElementById('totalD').textContent=new Set(membres.map(m=>m.domaine)).size;
+  document.getElementById('liste').innerHTML=f.length?f.map(m=>`<div class="card"><b>${m.nom}</b> - ${m.wa}<br><small>${m.ville} • ${m.domaine}</small><br>${m.choix.map(c=>`<span class="tag">${c}</span>`).join('')}<br><small>${m.obj||''}</small><br><a href="https://wa.me/${m.wa.replace(/[^0-9]/g,'')}" target="_blank" style="color:#00c853;font-weight:bold">Contacter sur WhatsApp</a></div>`).join(''):'<p style="text-align:center;color:#999">Aucun membre</p>';
+}
+function exportCSV(){let csv="Nom,WhatsApp,Ville,Domaine,Choix,Objectif\n"+membres.map(m=>`"${m.nom}","${m.wa}","${m.ville}","${m.domaine}","${m.choix.join(' / ')}","${m.obj}"`).join("\n");let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='membres.csv';a.click();}
+</script>
+</body>
+</html>
